@@ -47,7 +47,7 @@
 
 ## 전문 코치 스킬 패밀리
 
-마스터(`ai-agent-maker`)가 전체 흐름을 잡는다면, 아래 10개 전문 코치는 특정 작업에 특화되어 있다.
+마스터(`ai-agent-maker`)가 전체 흐름을 잡는다면, 아래 전문 코치들은 특정 작업에 특화되어 있다.
 각 스킬의 상세 철칙과 진행 흐름은 `plugins/ai-employee-coach/skills/<slug>/SKILL.md` 참고.
 
 | slug | 역할 |
@@ -56,7 +56,8 @@
 | `automation-finder` | 하루 일과를 들어 자동화 대상 발굴 |
 | `knowledge-keeper` | 사업 지식·강의 녹취를 md 지식베이스로 구축·갱신 |
 | `instruction-writer` | AI 직원 업무지침(Instruction) 작성 |
-| `service-connector` | 외부 서비스 연결(MCP) 단계별 안내 |
+| `google-connector` | 지메일·구글시트·드라이브·캘린더 연결(공식 플러그인 우선, 콘솔은 코치가 대행) |
+| `service-connector` | 그 밖의 외부 서비스 연결(MCP) 단계별 안내 |
 | `browser-operator` | 로그인된 실제 크롬으로 웹 작업 자동화(학습모드) |
 | `workflow-builder` | 일하는 순서(고정 절차 · Workflow) 설계 |
 | `personal-assistant` | 스케줄·할일 정리(개인 비서) |

@@ -36,7 +36,7 @@ codex plugin add ai-employee-coach@ai-project-coach
 그냥 한국어로 목표를 말하면 됩니다 — "요즘 이게 제일 번거로워, 자동으로 하고 싶어".
 무엇부터 할지 모르겠으면 **AI 직원 만들기**(`ai-agent-maker`) 코치가 상황에 맞는 전문 코치로 안내합니다.
 
-## 전체 코치 목록 (11종)
+## 전체 코치 목록 (13종)
 
 | 묶음 | 코치 이름 | slug | 언제 쓰나 |
 |---|---|---|---|
@@ -45,8 +45,10 @@ codex plugin add ai-employee-coach@ai-project-coach
 | 🏢 사업 | 자동화 아이디어 코치 | `automation-finder` | "뭘 자동화하면 좋을지 모르겠어" — 하루 일과에서 대상 발굴 |
 | | 사업 지식 노트 | `knowledge-keeper` | 내 사업 지식·들은 강의(녹취·메모)를 정리해 쌓아둠 |
 | | 업무지침 만들기 | `instruction-writer` | AI 직원 매뉴얼(말투·금지사항·우선순위) 작성 |
-| | 외부 서비스 연결 | `service-connector` | 구글시트·쇼핑몰 등 데이터 연결(MCP) 안내 |
+| | 구글 연결 도우미 | `google-connector` | 지메일·구글시트·드라이브·캘린더 연결. "메일로 보내줘", "시트에 정리해줘" |
+| | 외부 서비스 연결 | `service-connector` | 그 밖의 외부 데이터(쇼핑몰 관리자 등) 연결(MCP) 안내 |
 | | 브라우저로 일 시키기 | `browser-operator` | 로그인하는 웹사이트에서 반복 작업을 AI에게 시킴(학습모드) |
+| | 카카오톡 PC 도구 사용법 | `kakao-desktop` | 카톡으로 오는 일을 처리하는 직원이 쓰는 공통 도구 |
 | | 일하는 순서 만들기 | `workflow-builder` | "먼저 ~하고 그다음 ~한다" 일하는 순서 설계 |
 | 🙋 개인 | 개인 비서 | `personal-assistant` | 스케줄·할일 관리, 챙겨야 할 일 정리 |
 | 🔧 사용·문제 | 내 PC에서 쓰기 | `run-helper` | 만든 AI 직원을 내 컴퓨터에서 매일 켜서 쓰는 법 |

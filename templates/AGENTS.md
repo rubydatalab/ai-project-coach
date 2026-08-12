@@ -38,7 +38,8 @@
 - `automation-finder` — 뭘 자동화할지 모를 때
 - `knowledge-keeper` — 사업 지식·강의 내용 정리
 - `instruction-writer` — 직원 말투·금지·규칙(업무지침) 정하기
-- `service-connector` — 구글시트·쇼핑몰 등 외부 데이터 연결
+- `google-connector` — 지메일·구글시트·드라이브·캘린더 연결 ("메일로 보내줘", "시트에 정리해줘")
+- `service-connector` — 그 밖의 외부 데이터(쇼핑몰 관리자 등) 연결
 - `browser-operator` — 로그인하는 사이트에서 반복 작업
 - `workflow-builder` — "먼저 ~ 그다음 ~" 일하는 순서 짜기
 - `personal-assistant` — 스케줄·할일 챙기기

@@ -14,7 +14,7 @@
 - **세팅 = 복붙 3줄**: 앱 설치 → 폴더를 사이드바에 프로젝트로 추가 → 앱 내장 터미널에 `plugin marketplace add`·`plugin add`·`iwr`(폴더 `AGENTS.md`+`지식/`). 외부 PowerShell은 codex 설치 1회까지만.
 - **원격**: **리모트 컨트롤**(폰 ChatGPT 앱 → 내 PC, 설정에서 켜고 QR — **GitHub 불필요**). Cloud(chatgpt.com/codex)는 GitHub 레포 필수라 **안 씀**.
 - **배포**: GitHub 마켓플레이스 — `codex plugin marketplace add rubydatalab/ai-project-coach` → `codex plugin add ai-employee-coach`.
-- **두 부분**: (a) 스킬 패밀리 11종(= 플러그인 `ai-employee-coach`), (b) 강의 덱 `lecture/decks/ai-il/`.
+- **두 부분**: (a) 스킬 패밀리 13종(= 플러그인 `ai-employee-coach`), (b) 강의 덱 `lecture/decks/ai-il/`.
 - **수강생에게 *가르치는* 범위 밖**: git·배포·온라인 호스팅·프론트엔드. ※ 이건 **수강생이 다루는 범위** 얘기다 — 이 레포 자체는 GitHub로 배포한다.
 
 ---
@@ -31,9 +31,9 @@
 ## 3. 구조: 빌더 + 기법 라이브러리
 
 - 마스터 `ai-agent-maker`가 대화로 직원을 *짓고*, 필요한 기법(이미지 생성·상세페이지 구성 등)을 끼운다.
-- 전문 코치 10종이 특정 작업을 담당. 합 **11종**(마스터 1 + 전문 10).
+- 전문 코치 11종이 특정 작업을 담당 + 공통 도구 스킬 1종. 합 **13종**(마스터 1 + 전문 11 + 도구 1).
 - **원칙**: do-er(완성품을 쥐어주기)가 아니라 **빌더(만드는 법)**. 비주얼이 필요한 직원은 빌더가 이미지 생성 기법을 끼워 짓는다.
-- 전문 코치: `setup-helper` · `automation-finder` · `knowledge-keeper` · `instruction-writer` · `service-connector` · `browser-operator` · `workflow-builder` · `personal-assistant` · `run-helper` · `trouble-helper`.
+- 전문 코치: `setup-helper` · `automation-finder` · `knowledge-keeper` · `instruction-writer` · `google-connector` · `service-connector` · `browser-operator` · `workflow-builder` · `personal-assistant` · `run-helper` · `trouble-helper`. 공통 도구: `kakao-desktop`.
 
 ---
 
@@ -102,6 +102,19 @@
 - **예약(정해진 시각)**: **Codex 앱 내장 "예약됨"**(사이드바 → '채팅으로 만들기', 대화형). 비git 작업폴더에서도 그 폴더에서 실행. (구 `tools/codex-scheduler/`는 **CLI 전용 폴백으로 보존, 가르치지 않음**.)
 - **외부 도구 연결**: `openchrome`(오픈소스 MCP, `openchrome-mcp`). 설치 — `codex mcp add openchrome -- npx -y openchrome-mcp@latest serve --auto-launch --visible`. 브라우저 자동화 쓸 때만 `setup-helper`가 그때 깐다.
 - **안전 가드레일**: 무인 실행은 사람이 못 막으므로 **읽기·요약·초안만**, 결제·발송·삭제·등록·대량변경 금지. 작업폴더 `AGENTS.md` 철칙이 이 선을 지킨다.
+
+### 구글 연결 (`google-connector`) — 왜 gws가 아니라 공식 플러그인인가 (전부 실측, 2026-08-12)
+
+**결론**: 학생 기본 경로 = **Codex 공식 플러그인**(`gmail`·`google-drive`·`google-calendar` @openai-curated). `gws` CLI는 **승격 경로**(메인테이너·파워유저)로만.
+
+- **결정타 — 7일 만료**: 개인이 만든 OAuth 앱은 'Testing' 상태라 **refresh token이 7일 뒤 만료**된다(구글 공식 문서). 즉 gws 경로로 세팅하면 학생은 **매주 재로그인**. 벗어나려면 Production 게시 + 검증이고, Gmail·Drive는 restricted scope라 연 단위 보안평가(CASA)까지 — 셀러가 할 수 있는 일이 아니다. 공식 플러그인은 **OpenAI의 검증된 앱**이라 이 문제가 없다.
+- **OAuth 클라이언트 자동 생성 불가**: `gws` 소스에 `// (create_oauth_client removed due to IAP Admin APIs deprecation)`. 동의화면(brand)까지는 REST로 자동이지만 **클라이언트는 콘솔에서 사람이** 만들어 ID/Secret을 붙여넣어야 한다.
+- **`gws auth setup`은 코치가 못 돌린다**: 전체화면 TUI 마법사(`setup_tui::SetupWizard`) — 파이프로 실행하면 **출력 없이 무한 대기**(실측).
+- **gcloud 의존**: `auth setup`은 gcloud 필수. winget에 있음(`Google.CloudSDK`)이나 설치 중 **UAC 창**, 설치 직후 **같은 터미널에선 PATH 미반영**(재시작 필요).
+- **스코프 25개 상한**: 미검증 앱은 ~25개. `recommended` 프리셋(85개+)은 **실패**한다 → `gws auth login -s gmail,drive,sheets`처럼 역산해서 고른다.
+- **플러그인 쪽 실측**: `codex plugin add`는 코치가 실행 가능. 하지만 **설치만으론 도구가 하나도 안 생긴다** — 앱 UI의 **Connect(계정 연결)**가 있어야 하고 **CLI 명령이 없다**. 연결 후 재시작 필요. 시트는 별도 플러그인이 아니라 `google-drive`에 포함.
+- **미확인 하나**: 커넥터 `send_email`의 **첨부 지원 여부**(플러그인 문서엔 첨부 언급 없음, `forward_emails`만 원본 첨부 보존). 그래서 스킬은 이 사실을 단정하지 않고 **런타임 자가 점검**으로 처리한다 — 본인에게 첨부 시험 발송 → 실패 시 **드라이브 업로드 후 링크**로 자동 우회 → 그것도 막히면 승격 경로. (`gws`는 `gmail +send --attach`로 첨부가 되는 게 소스로 확인됨.)
+- **안전선**: 비번은 코치가 안 만짐(구글 로그인은 사장님 1회) / **권한 '허용' 최종 클릭은 사장님** / 첫 발송은 **본인에게만**.
 - **공통 한계(정직)**: 예약·반응은 **PC와 Codex가 켜져 있는 동안만** 발동한다.
 
 ---
