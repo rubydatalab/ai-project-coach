@@ -55,6 +55,7 @@
 | `setup-helper` | 환경(브라우저 연결·스킬) 필요한 것만 설치·설정 |
 | `automation-finder` | 하루 일과를 들어 자동화 대상 발굴 |
 | `knowledge-keeper` | 사업 지식·강의 녹취를 md 지식베이스로 구축·갱신 |
+| `knowledge-harness-builder` | 반복 업무를 작업 폴더로 옮겨 새 대화에서 이어갈 수 있게 구성·검수 |
 | `instruction-writer` | AI 직원 업무지침(Instruction) 작성 |
 | `google-connector` | 지메일·구글시트·드라이브·캘린더 연결(공식 플러그인 우선, 콘솔은 코치가 대행) |
 | `service-connector` | 그 밖의 외부 서비스 연결(MCP) 단계별 안내 |

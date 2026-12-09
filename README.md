@@ -36,7 +36,7 @@ codex plugin add ai-employee-coach@ai-project-coach
 그냥 한국어로 목표를 말하면 됩니다 — "요즘 이게 제일 번거로워, 자동으로 하고 싶어".
 무엇부터 할지 모르겠으면 **AI 직원 만들기**(`ai-agent-maker`) 코치가 상황에 맞는 전문 코치로 안내합니다.
 
-## 전체 코치 목록 (13종)
+## 전체 코치 목록 (14종)
 
 | 묶음 | 코치 이름 | slug | 언제 쓰나 |
 |---|---|---|---|
@@ -44,6 +44,7 @@ codex plugin add ai-employee-coach@ai-project-coach
 | 🛠 준비 | 환경 준비 도우미 | `setup-helper` | 브라우저 연결·외부 서비스 연결 등 필요한 것만 알아서 설치 |
 | 🏢 사업 | 자동화 아이디어 코치 | `automation-finder` | "뭘 자동화하면 좋을지 모르겠어" — 하루 일과에서 대상 발굴 |
 | | 사업 지식 노트 | `knowledge-keeper` | 내 사업 지식·들은 강의(녹취·메모)를 정리해 쌓아둠 |
+| | 업무 이어가기 만들기 | [`knowledge-harness-builder`](plugins/ai-employee-coach/skills/knowledge-harness-builder/SKILL.md) | “새 대화에서도 매일 하던 일을 이어가고 싶어” |
 | | 업무지침 만들기 | `instruction-writer` | AI 직원 매뉴얼(말투·금지사항·우선순위) 작성 |
 | | 구글 연결 도우미 | `google-connector` | 지메일·구글시트·드라이브·캘린더 연결. "메일로 보내줘", "시트에 정리해줘" |
 | | 외부 서비스 연결 | `service-connector` | 그 밖의 외부 데이터(쇼핑몰 관리자 등) 연결(MCP) 안내 |

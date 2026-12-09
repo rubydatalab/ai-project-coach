@@ -37,6 +37,7 @@
 - `setup-helper` — 설치·외부 연결·환경 준비
 - `automation-finder` — 뭘 자동화할지 모를 때
 - `knowledge-keeper` — 사업 지식·강의 내용 정리
+- `knowledge-harness-builder` — 반복 업무와 자료를 옮겨 새 대화에서 이어가게 만들기 (단건 인계는 위 ‘이어가기’)
 - `instruction-writer` — 직원 말투·금지·규칙(업무지침) 정하기
 - `google-connector` — 지메일·구글시트·드라이브·캘린더 연결 ("메일로 보내줘", "시트에 정리해줘")
 - `service-connector` — 그 밖의 외부 데이터(쇼핑몰 관리자 등) 연결
