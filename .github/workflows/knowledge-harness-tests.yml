@@ -1,7 +1,7 @@
 name: Knowledge harness tests
 on:
   push:
-    branches: ['feat/knowledge-harness-lifecycle-v2']
+    branches: ['main', 'feat/knowledge-harness-lifecycle-v2']
   pull_request:
     paths:
       - 'plugins/ai-employee-coach/skills/knowledge-harness-builder/**'
