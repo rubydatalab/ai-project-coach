@@ -36,6 +36,20 @@ codex plugin add ai-employee-coach@ai-project-coach
 그냥 한국어로 목표를 말하면 됩니다 — "요즘 이게 제일 번거로워, 자동으로 하고 싶어".
 무엇부터 할지 모르겠으면 **AI 직원 만들기**(`ai-agent-maker`) 코치가 상황에 맞는 전문 코치로 안내합니다.
 
+## 업무 지식 자동 관리 (v0.9.0)
+
+이미 업무를 하던 Codex 프로젝트를 열고, 아래 한 문장을 입력하세요. 프로젝트마다 최초 한 번 실행합니다.
+
+> 이 프로젝트의 기존 대화와 업무 자료를 지식화하고, 앞으로 업무 지식을 자동으로 축적하고 관리해줘.
+
+기존 대화 중 접근 가능한 해당 프로젝트의 기록과 기존 업무 자료를 분석하여, 재사용할 지식·규칙·결정·노하우·업무 상태를 분리합니다. 관련 문서를 연결하고 인덱스를 갱신합니다. 기존 장부와 원본은 유지합니다. 새 대화에서도 같은 프로젝트를 열면 지식을 검색하고 변경된 내용만 기록하도록 설정합니다.
+
+- 최초 설정에는 Python 3.9 이상이 필요합니다. 없으면 코치가 환경을 확인하고 설치 방법을 안내합니다.
+- 자동 검토 훅은 Codex의 신뢰 승인 후 작동합니다. CLI에서는 `/hooks`, 앱에서는 Hooks 설정에서 검토하고, 필요하면 새 대화를 시작하세요. 설치만으로 다른 프로젝트 대화나 ChatGPT 웹 대화를 읽지 않습니다.
+- 기존 설치자는 `codex plugin marketplace upgrade ai-project-coach`로 마켓플레이스를 갱신하고, 설치된 플러그인이 v0.9.0 이상인지 확인한 다음 새 대화에서 위 요청을 실행하세요. 필요하면 플러그인 설정에서 최신 버전으로 갱신합니다.
+- 업무 지식이 이미 구축된 프로젝트는 최초 요청을 다시 실행하여 필요한 설정을 추가합니다. 원본·기존 지침·사용자 작성 스킬과 충돌하면 보존합니다.
+- [운영·검수 안내](plugins/ai-employee-coach/skills/knowledge-harness-builder/references/lifecycle.md), [실제 Codex 검수 절차](plugins/ai-employee-coach/skills/knowledge-harness-builder/references/live-eval.md)
+
 ## 전체 코치 목록 (14종)
 
 | 묶음 | 코치 이름 | slug | 언제 쓰나 |
@@ -44,7 +58,7 @@ codex plugin add ai-employee-coach@ai-project-coach
 | 🛠 준비 | 환경 준비 도우미 | `setup-helper` | 브라우저 연결·외부 서비스 연결 등 필요한 것만 알아서 설치 |
 | 🏢 사업 | 자동화 아이디어 코치 | `automation-finder` | "뭘 자동화하면 좋을지 모르겠어" — 하루 일과에서 대상 발굴 |
 | | 사업 지식 노트 | `knowledge-keeper` | 내 사업 지식·들은 강의(녹취·메모)를 정리해 쌓아둠 |
-| | 업무 이어가기 만들기 | [`knowledge-harness-builder`](plugins/ai-employee-coach/skills/knowledge-harness-builder/SKILL.md) | “새 대화에서도 매일 하던 일을 이어가고 싶어” |
+| | 업무 이어가기 만들기 | [`knowledge-harness-builder`](plugins/ai-employee-coach/skills/knowledge-harness-builder/SKILL.md) | “업무 지식을 자동으로 축적하고 관리해줘” — 기존 자료 이전 및 지속 갱신 환경 구축 |
 | | 업무지침 만들기 | `instruction-writer` | AI 직원 매뉴얼(말투·금지사항·우선순위) 작성 |
 | | 구글 연결 도우미 | `google-connector` | 지메일·구글시트·드라이브·캘린더 연결. "메일로 보내줘", "시트에 정리해줘" |
 | | 외부 서비스 연결 | `service-connector` | 그 밖의 외부 데이터(쇼핑몰 관리자 등) 연결(MCP) 안내 |

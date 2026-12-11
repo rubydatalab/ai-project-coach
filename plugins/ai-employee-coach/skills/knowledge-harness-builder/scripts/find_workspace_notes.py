@@ -83,4 +83,7 @@ def main():
 
 
 if __name__ == "__main__":
+    # Piped stdout/stderr on Windows may otherwise use a legacy code page.
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     raise SystemExit(main())

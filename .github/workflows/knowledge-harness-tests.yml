@@ -1,0 +1,29 @@
+name: Knowledge harness tests
+on:
+  push:
+    branches: ['main', 'feat/knowledge-harness-lifecycle-v2']
+  pull_request:
+    paths:
+      - 'plugins/ai-employee-coach/skills/knowledge-harness-builder/**'
+      - '.github/workflows/knowledge-harness-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.11', '3.13']
+        include:
+          - os: ubuntu-22.04
+            python: '3.9'
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run regression tests
+        run: python -m unittest discover -s plugins/ai-employee-coach/skills/knowledge-harness-builder/tests -v
